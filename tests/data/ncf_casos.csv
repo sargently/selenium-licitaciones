@@ -1,0 +1,7 @@
+ncf,valido,descripcion
+B0100000001,si,formato correcto
+B0200000001,no,tipo de comprobante distinto de B01
+B010000001,no,solo 7 digitos
+B01000000012,no,9 digitos
+b0100000001,si,minuscula se normaliza a mayuscula
+B01ABCDEFGH,no,letras en lugar de digitos

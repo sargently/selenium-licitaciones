@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<h2>Licitaciones</h2>
+<form method="get" style="display:flex;gap:8px;margin-bottom:14px">
+<input id="buscar" name="q" placeholder="Buscar por código, institución o RNC" value="{{ q }}" style="margin:0">
+<button id="btn-buscar" type="submit">Buscar</button>
+<a id="btn-nueva" class="btn" href="{{ url_for('nueva') }}">+ Nueva</a></form>
+<table id="tabla-licitaciones"><thead><tr><th>Código</th><th>Institución</th><th>RNC</th><th>NCF</th><th>Monto base</th><th>ITBIS 18%</th><th>Total</th><th>Fecha límite</th><th>Estado</th><th></th></tr></thead><tbody>
+{% for f in filas %}
+<tr data-codigo="{{ f.codigo }}"><td>{{ f.codigo }}</td><td>{{ f.institucion }}</td><td>{{ f.rnc }}</td><td>{{ f.ncf }}</td>
+<td class="monto">{{ f.monto }}</td><td class="itbis">{{ f.itbis }}</td><td class="total">{{ f.total }}</td><td>{{ f.fecha_limite }}</td><td class="estado">{{ f.estado }}</td>
+<td style="white-space:nowrap"><a class="btn btn-editar" href="{{ url_for('editar', fid=f.id) }}">Editar</a>
+<form class="inline" method="post" action="{{ url_for('eliminar', fid=f.id) }}"><button class="danger btn-eliminar" type="submit">Eliminar</button></form></td></tr>
+{% else %}<tr><td colspan="10" id="sin-resultados">No hay licitaciones para mostrar.</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

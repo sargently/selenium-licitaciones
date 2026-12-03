@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<h2>{{ titulo }}</h2>
+<form method="post" id="form-licitacion">
+<label>Código del proceso</label><input id="codigo" name="codigo" value="{{ f.codigo or '' }}">
+<label>Institución contratante</label><input id="institucion" name="institucion" value="{{ f.institucion or '' }}">
+<label>RNC (9 u 11 dígitos)</label><input id="rnc" name="rnc" value="{{ f.rnc or '' }}">
+<label>NCF (B01 + 8 dígitos)</label><input id="ncf" name="ncf" value="{{ f.ncf or '' }}">
+<label>Monto base</label><input id="monto" name="monto" value="{{ f.monto if f.monto is not none else '' }}">
+<label>Fecha límite (AAAA-MM-DD)</label><input id="fecha_limite" name="fecha_limite" value="{{ f.fecha_limite or '' }}">
+{% if editando %}<label>Estado</label><select id="estado" name="estado">{% for e in estados %}<option {{ 'selected' if f.estado==e }}>{{ e }}</option>{% endfor %}</select>{% endif %}
+<button id="btn-guardar" type="submit">Guardar</button> <a class="btn" href="{{ url_for('licitaciones') }}">Cancelar</a>
+</form>{% endblock %}

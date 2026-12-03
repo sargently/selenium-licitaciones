@@ -1,0 +1,5 @@
+monto,itbis,total,descripcion
+1000,180.00,1180.00,monto redondo
+0.01,0.00,0.01,minimo - itbis redondea a cero
+10.05,1.81,11.86,redondeo half-up (1.809 -> 1.81)
+999999999.99,180000000.00,1179999999.99,monto maximo

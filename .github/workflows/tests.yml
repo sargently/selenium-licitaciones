@@ -1,0 +1,31 @@
+name: Pruebas Selenium
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  selenium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+      - name: Ejecutar pruebas (Chrome headless)
+        run: pytest
+      - name: Generar matriz de casos de prueba
+        if: always()
+        run: python tools/generar_casos.py
+      - name: Publicar reporte HTML y capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-selenium
+          path: |
+            reports/reporte.html
+            reports/screenshots/
+            docs/CASOS_DE_PRUEBA.md

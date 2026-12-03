@@ -1,0 +1,7 @@
+rnc,valido,descripcion
+12345678,no,8 digitos (limite inferior - 1)
+123456789,si,9 digitos (limite inferior)
+1234567890,no,10 digitos (entre limites)
+12345678901,si,11 digitos (limite superior)
+123456789012,no,12 digitos (limite superior + 1)
+40123456A,no,contiene una letra
